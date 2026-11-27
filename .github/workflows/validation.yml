@@ -6,7 +6,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
       matrix:
         python: ['3.11', '3.12', '3.13']
     steps:
@@ -16,11 +15,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install '.[tables,quantlib]' build twine hypothesis coverage ruff mypy 'vintagecheck>=0.2.0'
       - run: python -m pip check
-      - run: |
-          ruff check --fix-only curvemetric
-          ruff format curvemetric tests benchmarks
-          git diff | gzip -c | base64 -w0 > /tmp/style
-          echo "STYLE_PATCH=$(cat /tmp/style)"
+      - run: ruff format --check curvemetric tests benchmarks
       - run: ruff check curvemetric
       - run: mypy curvemetric
       - run: coverage run --branch --source=curvemetric -m unittest discover -s tests -v

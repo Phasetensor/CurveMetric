@@ -102,7 +102,7 @@ def portfolio(
         or "FAIL" in convention_checks(discount, projection).values()
     ):
         raise ValueError("curve conventions incompatible with portfolio")
-    rows = []
+    rows: list[dict] = []
     for p in positions:
         pv = p.value(discount, projection)
         dr = rate_risk(discount, lambda c, p=p: p.value(c, projection))
@@ -228,14 +228,25 @@ def calibrate_market(
     return Curve(times, discounts)
 
 
-def cross_curve_sensitivity(value: Callable, discount: Curve, projection: Curve,
-                            discount_bp: ArrayLike, projection_bp: ArrayLike, step: float=1.) -> float:
+def cross_curve_sensitivity(
+    value: Callable,
+    discount: Curve,
+    projection: Curve,
+    discount_bp: ArrayLike,
+    projection_bp: ArrayLike,
+    step: float = 1.0,
+) -> float:
     """Mixed directional PV derivative for the two specified bp vectors."""
-    if not np.isfinite(step) or step<=0:
+    if not np.isfinite(step) or step <= 0:
         raise ValueError("positive finite difference step required")
-    d = np.asarray(discount_bp)*step
-    p = np.asarray(projection_bp)*step
-    return float((value(discount.shocked(d),projection.shocked(p))
-                  -value(discount.shocked(d),projection.shocked(-p))
-                  -value(discount.shocked(-d),projection.shocked(p))
-                  +value(discount.shocked(-d),projection.shocked(-p)))/(4*step**2))
+    d = np.asarray(discount_bp) * step
+    p = np.asarray(projection_bp) * step
+    return float(
+        (
+            value(discount.shocked(d), projection.shocked(p))
+            - value(discount.shocked(d), projection.shocked(-p))
+            - value(discount.shocked(-d), projection.shocked(p))
+            + value(discount.shocked(-d), projection.shocked(-p))
+        )
+        / (4 * step**2)
+    )

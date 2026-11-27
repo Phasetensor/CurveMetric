@@ -20,7 +20,7 @@ def vector(values: ArrayLike, name: str) -> NDArray:
     return a.copy()
 
 
-def year_fraction(start: date, end: date, basis: str="ACT/365F") -> float:
+def year_fraction(start: date, end: date, basis: str = "ACT/365F") -> float:
     denominators = {"ACT/365F": 365, "ACT/360": 360}
     if basis not in denominators or end < start:
         raise ValueError("unsupported basis or reversed dates")
@@ -62,10 +62,10 @@ class Curve:
         self,
         times: ArrayLike,
         discounts: ArrayLike,
-        method: str="log_linear_discount",
-        extrapolation: str="error",
+        method: str = "log_linear_discount",
+        extrapolation: str = "error",
         *,
-        conventions: Conventions | dict | None=None,
+        conventions: Conventions | dict | None = None,
     ) -> None:
         self.conventions = (
             Conventions(**conventions)
@@ -170,11 +170,11 @@ class Curve:
         cls,
         times: ArrayLike,
         rates: ArrayLike,
-        method: str="log_linear_discount",
-        extrapolation: str="error",
-        compounding: str="continuous",
+        method: str = "log_linear_discount",
+        extrapolation: str = "error",
+        compounding: str = "continuous",
         *,
-        conventions: Conventions | dict | None=None,
+        conventions: Conventions | dict | None = None,
     ) -> Curve:
         t, r = vector(times, "times"), vector(rates, "rates")
         if len(r) != len(t):
@@ -212,7 +212,9 @@ class Curve:
             raise ValueError("zero rate requires positive maturity")
         return self._y(t) / np.asarray(t)
 
-    def forward(self, start: ArrayLike, end: ArrayLike, compounding: str="continuous") -> NDArray:
+    def forward(
+        self, start: ArrayLike, end: ArrayLike, compounding: str = "continuous"
+    ) -> NDArray:
         span = np.asarray(end) - np.asarray(start)
         if np.any(span <= 0):
             raise ValueError("forward interval must be positive")

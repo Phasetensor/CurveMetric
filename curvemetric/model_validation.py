@@ -148,8 +148,8 @@ def economic_checks(
 
     add(
         "D(0)=1",
-        curve.discount(0),
-        abs(curve.discount(0) - 1) <= tolerance,
+        float(curve.discount(0)),
+        bool(abs(curve.discount(0) - 1) <= tolerance),
         "unit payoff today",
     )
     add("D(t)>0", min(d), bool(min(d) > 0), "positive discounting functional")

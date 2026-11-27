@@ -33,6 +33,8 @@ Status uses Planned, Implemented, Tested, Validated (against a stated reference)
 
 ## Release checklist
 
-Baseline main 68aa971 and GitHub release v1.1.0. Baseline CI reran 17 tests on 3.11–3.13. Python 3.12 covered 317/344 statements and 86/110 branches. Ruff, Mypy and dependency resolution passed. The public PyPI JSON endpoint returned 404 for 1.1.0. Therefore an artifact hash match for that version was unavailable. [Baseline job](https://github.com/Phasetensor/CurveMetric/actions/jobs/140498566017).
+Baseline main 68aa971 and GitHub release v1.1.0. Baseline CI reran 17 tests on 3.11–3.13. Python 3.12 covered 317/344 statements and 86/110 branches. Ruff, Mypy and dependency resolution passed. The public PyPI JSON endpoint returned 404 for 1.1.0. Therefore an artifact hash match for that version was unavailable. [Baseline job](https://github.com/Phasetensor/CurveMetric/actions/runs/45996934356/job/140498566017).
 
 Before final publication require passing branch checks, separate statement and branch coverage thresholds, wheel and sdist validation, a clean external installation, and project-owner approval. When approved, publish an unused release version and verify both distribution hashes and installation from PyPI. OIS projection, cross-currency FX aggregation and jurisdiction-specific IRRBB scenarios are outside the verified scope.
+
+The baseline GitHub tag v1.1.0 resolves to 56a1a02. The development candidate branches from the later main commit 68aa971. Release assets exist on GitHub. Public PyPI verification of v1.1.0 could not proceed past the HTTP 404 lookup. These are distinct distribution states.

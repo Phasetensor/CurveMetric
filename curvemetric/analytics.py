@@ -24,7 +24,12 @@ def present_value(curve: Curve, times: ArrayLike, amounts: ArrayLike) -> float:
     return float(curve.discount(t) @ a)
 
 
-def bootstrap(instruments: Iterable[Instrument], tolerance: float=1e-10, *, diagnostics: list[dict] | None=None) -> Curve:
+def bootstrap(
+    instruments: Iterable[Instrument],
+    tolerance: float = 1e-10,
+    *,
+    diagnostics: list[dict] | None = None,
+) -> Curve:
     """Sequential log-discount solve for positive fixed payments, in maturity order."""
     if not np.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("positive tolerance required")
@@ -80,7 +85,14 @@ def bootstrap(instruments: Iterable[Instrument], tolerance: float=1e-10, *, diag
 
 
 def floating_leg_pv(
-    discount: Curve, projection: Curve, starts: ArrayLike, ends: ArrayLike, payments: ArrayLike, notionals: ArrayLike, accruals: ArrayLike, spread: float=0.0
+    discount: Curve,
+    projection: Curve,
+    starts: ArrayLike,
+    ends: ArrayLike,
+    payments: ArrayLike,
+    notionals: ArrayLike,
+    accruals: ArrayLike,
+    spread: float = 0.0,
 ) -> float:
     """Simple forwards use supplied accruals, then discounted coupons pay at payments."""
     s, e, p, n, a = [
@@ -98,7 +110,7 @@ def floating_leg_pv(
     return present_value(discount, p, n * (growth + spread * a))
 
 
-def rate_risk(curve: Curve, value: Callable, bump_bp: float=1.0) -> dict:
+def rate_risk(curve: Curve, value: Callable, bump_bp: float = 1.0) -> dict:
     """Central signed PV loss per +1 bp, parallel and by zero-rate pillar."""
     if not np.isfinite(bump_bp) or bump_bp <= 0:
         raise ValueError("positive bump required")
@@ -141,7 +153,9 @@ def calibration_jacobian(instruments: Iterable[Instrument]) -> NDArray:
     return np.linalg.solve(direct, np.eye(len(direct)))
 
 
-def market_quote_sensitivity(instruments: Iterable[Instrument], value: Callable, bump: float=0.0001) -> NDArray:
+def market_quote_sensitivity(
+    instruments: Iterable[Instrument], value: Callable, bump: float = 0.0001
+) -> NDArray:
     """Central rebootstrap PV derivatives per unit full price, in input quote order."""
     from dataclasses import replace
 

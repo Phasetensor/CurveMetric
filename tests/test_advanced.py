@@ -244,41 +244,60 @@ class IndependentReferences(unittest.TestCase):
         from pathlib import Path
         from curvemetric.statistics import archive_history, read_history
         from curvemetric.portfolio import cross_curve_sensitivity
-        c = Curve([1,2],[.98,.94])
+
+        c = Curve([1, 2], [0.98, 0.94])
         with tempfile.TemporaryDirectory() as directory:
-            path = str(Path(directory)/"history.json")
-            dates = ["2025-01-01","2025-01-02"]
-            archive_history(path,dates,[c,c.shocked(3)],["A","B"])
-            days,curves,sources = read_history(path)
-            self.assertEqual(days,dates)
-            self.assertEqual(sources,["A","B"])
-            assert_allclose(curves[1].discounts,c.shocked(3).discounts)
-            with self.assertRaises(ValueError): archive_history(path,dates[::-1],[c,c],["A","B"])
-            with self.assertRaises(ValueError): archive_history(path,dates,[c,c],["A",""])
-        expected = 4e-8*.94**2
-        actual = cross_curve_sensitivity(lambda a,b:a.discount(2)*b.discount(2),c,c,1.,1.)
-        self.assertAlmostEqual(actual,expected,places=14)
-        with self.assertRaises(ValueError): cross_curve_sensitivity(sum,c,c,1.,1.,0.)
+            path = str(Path(directory) / "history.json")
+            dates = ["2025-01-01", "2025-01-02"]
+            archive_history(path, dates, [c, c.shocked(3)], ["A", "B"])
+            days, curves, sources = read_history(path)
+            self.assertEqual(days, dates)
+            self.assertEqual(sources, ["A", "B"])
+            assert_allclose(curves[1].discounts, c.shocked(3).discounts)
+            with self.assertRaises(ValueError):
+                archive_history(path, dates[::-1], [c, c], ["A", "B"])
+            with self.assertRaises(ValueError):
+                archive_history(path, dates, [c, c], ["A", ""])
+        expected = 4e-8 * 0.94**2
+        actual = cross_curve_sensitivity(
+            lambda a, b: a.discount(2) * b.discount(2), c, c, 1.0, 1.0
+        )
+        self.assertAlmostEqual(actual, expected, places=14)
+        with self.assertRaises(ValueError):
+            cross_curve_sensitivity(sum, c, c, 1.0, 1.0, 0.0)
 
     def test_quantlib_bond_full_price(self):
         import QuantLib as ql
         from curvemetric.portfolio import RateInstrument
-        today = ql.Date(2,1,2025)
+
+        today = ql.Date(2, 1, 2025)
         settings = ql.Settings.instance()
         previous = settings.evaluationDate
         try:
             settings.evaluationDate = today
-            schedule = ql.Schedule(today,today+ql.Period(3,ql.Years),ql.Period(ql.Annual),
-                                   ql.NullCalendar(),ql.Unadjusted,ql.Unadjusted,ql.DateGeneration.Forward,False)
+            schedule = ql.Schedule(
+                today,
+                today + ql.Period(3, ql.Years),
+                ql.Period(ql.Annual),
+                ql.NullCalendar(),
+                ql.Unadjusted,
+                ql.Unadjusted,
+                ql.DateGeneration.Forward,
+                False,
+            )
             dc = ql.Actual365Fixed()
-            ref = ql.FlatForward(today,.03,dc)
-            bond = ql.FixedRateBond(0,100.,schedule,[.04],dc,ql.Unadjusted)
-            bond.setPricingEngine(ql.DiscountingBondEngine(ql.YieldTermStructureHandle(ref)))
+            ref = ql.FlatForward(today, 0.03, dc)
+            bond = ql.FixedRateBond(0, 100.0, schedule, [0.04], dc, ql.Unadjusted)
+            bond.setPricingEngine(
+                ql.DiscountingBondEngine(ql.YieldTermStructureHandle(ref))
+            )
             dates = list(schedule)
-            times = tuple(dc.yearFraction(today,d) for d in dates[1:])
-            accruals = tuple(dc.yearFraction(a,b) for a,b in zip(dates,dates[1:]))
-            c = Curve.from_zero_rates(times,[.03]*len(times))
-            instrument = RateInstrument("bond",0,0,times,accruals,.04)
-            self.assertAlmostEqual(100*instrument.implied(c,c),bond.dirtyPrice(),places=10)
+            times = tuple(dc.yearFraction(today, d) for d in dates[1:])
+            accruals = tuple(dc.yearFraction(a, b) for a, b in zip(dates, dates[1:]))
+            c = Curve.from_zero_rates(times, [0.03] * len(times))
+            instrument = RateInstrument("bond", 0, 0, times, accruals, 0.04)
+            self.assertAlmostEqual(
+                100 * instrument.implied(c, c), bond.dirtyPrice(), places=10
+            )
         finally:
             settings.evaluationDate = previous
