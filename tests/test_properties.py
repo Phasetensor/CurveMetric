@@ -22,3 +22,13 @@ class CurveProperties(unittest.TestCase):
         self.assertAlmostEqual(
             curve.discount(mid) * ratio, curve.discount(end), places=11
         )
+
+
+class CalibrationProperties(unittest.TestCase):
+    @settings(max_examples=50,deadline=None,derandomize=True)
+    @given(st.floats(.01,2.),st.floats(.01,2.),st.floats(.001,.9))
+    def test_correlated_covariance_matches_quadratic_form(self,x,y,rho):
+        from curvemetric.numerics import propagate
+        sigma = [[x*x,rho*x*y],[rho*x*y,y*y]]
+        result = propagate([[1.,-1.]],sigma)
+        self.assertAlmostEqual(result["covariance"][0,0],x*x+y*y-2*rho*x*y,places=10)

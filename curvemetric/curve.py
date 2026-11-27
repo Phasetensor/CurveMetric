@@ -1,30 +1,33 @@
 """Discount curves on a year-fraction axis. Public rates are decimals."""
 
+from __future__ import annotations
+
 from collections.abc import Callable
 from datetime import date
 from typing import Any
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from scipy.interpolate import CubicSpline, PchipInterpolator
 
 from .validation import Conventions
 
 
-def vector(values, name):
+def vector(values: ArrayLike, name: str) -> NDArray:
     a = np.asarray(values, dtype=float)
     if a.ndim != 1 or not a.size or not np.isfinite(a).all():
         raise ValueError(f"{name} must be a nonempty finite vector")
     return a.copy()
 
 
-def year_fraction(start: date, end: date, basis="ACT/365F"):
+def year_fraction(start: date, end: date, basis: str="ACT/365F") -> float:
     denominators = {"ACT/365F": 365, "ACT/360": 360}
     if basis not in denominators or end < start:
         raise ValueError("unsupported basis or reversed dates")
     return (end - start).days / denominators[basis]
 
 
-def convex_integral(x, left, right):
+def convex_integral(x: float, left: float, right: float) -> float:
     """Primitive of the Hagan-West forward deviation on one unit interval."""
     if left * right <= 0:
         if abs(right) > 2 * abs(left):
@@ -57,13 +60,13 @@ class Curve:
 
     def __init__(
         self,
-        times,
-        discounts,
-        method="log_linear_discount",
-        extrapolation="error",
+        times: ArrayLike,
+        discounts: ArrayLike,
+        method: str="log_linear_discount",
+        extrapolation: str="error",
         *,
-        conventions=None,
-    ):
+        conventions: Conventions | dict | None=None,
+    ) -> None:
         self.conventions = (
             Conventions(**conventions)
             if isinstance(conventions, dict)
@@ -165,14 +168,14 @@ class Curve:
     @classmethod
     def from_zero_rates(
         cls,
-        times,
-        rates,
-        method="log_linear_discount",
-        extrapolation="error",
-        compounding="continuous",
+        times: ArrayLike,
+        rates: ArrayLike,
+        method: str="log_linear_discount",
+        extrapolation: str="error",
+        compounding: str="continuous",
         *,
-        conventions=None,
-    ):
+        conventions: Conventions | dict | None=None,
+    ) -> Curve:
         t, r = vector(times, "times"), vector(rates, "rates")
         if len(r) != len(t):
             raise ValueError("one rate per pillar required")
@@ -201,15 +204,15 @@ class Curve:
             self._integral(np.minimum(q, last)),
         )
 
-    def discount(self, t):
+    def discount(self, t: ArrayLike) -> NDArray:
         return np.exp(-self._y(t))
 
-    def zero(self, t):
+    def zero(self, t: ArrayLike) -> NDArray:
         if np.any(np.asarray(t) <= 0):
             raise ValueError("zero rate requires positive maturity")
-        return self._y(t) / t
+        return self._y(t) / np.asarray(t)
 
-    def forward(self, start, end, compounding="continuous"):
+    def forward(self, start: ArrayLike, end: ArrayLike, compounding: str="continuous") -> NDArray:
         span = np.asarray(end) - np.asarray(start)
         if np.any(span <= 0):
             raise ValueError("forward interval must be positive")
@@ -220,14 +223,14 @@ class Curve:
             return np.expm1(delta) / span
         raise ValueError("unsupported forward compounding")
 
-    def instantaneous_forward(self, t):
+    def instantaneous_forward(self, t: ArrayLike) -> NDArray:
         """Derivative of -log(discount). Right limit at interior knots, left at final knot."""
         self._y(t)
         q = np.asarray(t, dtype=float)
         last = self.times[-1]
         return np.where(q > last, self.zero(last), self._slope(np.minimum(q, last)))
 
-    def shocked(self, bp):
+    def shocked(self, bp: ArrayLike) -> Curve:
         shocks = np.broadcast_to(np.asarray(bp, dtype=float), (len(self.times),))
         return Curve.from_zero_rates(
             self.times,
@@ -238,7 +241,7 @@ class Curve:
         )
 
 
-def parametric_rates(times, beta, tau):
+def parametric_rates(times: ArrayLike, beta: ArrayLike, tau: ArrayLike) -> NDArray:
     """Nelson-Siegel (3 betas, 1 decay) or Svensson (4 betas, 2 decays)."""
     t, b, decay = vector(times, "times"), vector(beta, "beta"), vector(tau, "tau")
     if (len(b), len(decay)) not in ((3, 1), (4, 2)) or min(decay) <= 0 or min(t) < 0:

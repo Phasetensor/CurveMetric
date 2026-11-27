@@ -226,3 +226,16 @@ def calibrate_market(
 
         discounts.append(float(np.exp(brentq(residual, -100, 100, xtol=1e-14))))
     return Curve(times, discounts)
+
+
+def cross_curve_sensitivity(value: Callable, discount: Curve, projection: Curve,
+                            discount_bp: ArrayLike, projection_bp: ArrayLike, step: float=1.) -> float:
+    """Mixed directional PV derivative for the two specified bp vectors."""
+    if not np.isfinite(step) or step<=0:
+        raise ValueError("positive finite difference step required")
+    d = np.asarray(discount_bp)*step
+    p = np.asarray(projection_bp)*step
+    return float((value(discount.shocked(d),projection.shocked(p))
+                  -value(discount.shocked(d),projection.shocked(-p))
+                  -value(discount.shocked(-d),projection.shocked(p))
+                  +value(discount.shocked(-d),projection.shocked(-p)))/(4*step**2))

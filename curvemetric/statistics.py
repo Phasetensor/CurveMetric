@@ -224,3 +224,34 @@ def rolling_factors(changes: ArrayLike, window: int, components: int) -> list[di
         )
         previous = loads
     return records
+
+
+def archive_history(path: str, dates: Sequence, curves: Sequence[Curve], provenance: Sequence[str]) -> None:
+    """Store exact pillars, conventions and input lineage for later reconstruction."""
+    import json
+    from dataclasses import asdict
+    from pathlib import Path
+
+    arrays = np.asarray(dates, dtype="datetime64[D]")
+    if len(arrays)==0 or np.isnat(arrays).any() or np.any(np.diff(arrays).astype(int)<=0):
+        raise ValueError("strictly increasing observation dates required")
+    rows = []
+    for day, curve, source in zip(arrays,curves,provenance,strict=True):
+        if not source or curve.conventions.valuation_date not in (None,str(day)):
+            raise ValueError("missing provenance or inconsistent reference date")
+        rows.append({"day":str(day),"source":source,"times":curve.times,"discounts":curve.discounts,
+                     "method":curve.method,"extrapolation":curve.extrapolation,"conventions":asdict(curve.conventions)})
+    Path(path).write_text(json.dumps(rows,allow_nan=False),encoding="utf8")
+
+
+def read_history(path: str) -> tuple[list[str],list[Curve],list[str]]:
+    import json
+    from pathlib import Path
+
+    rows = json.loads(Path(path).read_text(encoding="utf8"))
+    dates, curves, sources = [], [], []
+    for row in rows:
+        dates.append(row.pop("day"))
+        sources.append(row.pop("source"))
+        curves.append(Curve(**row))
+    return dates, curves, sources
