@@ -21,7 +21,7 @@ def present_value(curve, times, amounts):
     return float(curve.discount(t) @ a)
 
 
-def bootstrap(instruments, tolerance=1e-10):
+def bootstrap(instruments, tolerance=1e-10, *, diagnostics=None):
     """Sequential log-discount solve for positive fixed payments, in maturity order."""
     if not np.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("positive tolerance required")
@@ -37,8 +37,21 @@ def bootstrap(instruments, tolerance=1e-10):
         def residual(log_discount, t=t, a=a, price=item.price):
             candidate = Curve(pillars, [*discounts, np.exp(log_discount)])
             return present_value(candidate, t, a)-price
-        root = brentq(residual, -100., 100., xtol=1e-14)
-        if abs(residual(root)) > tolerance:
+        row = {"pillar": float(t[-1]), "quote": item.price, "unit": "full_price",
+               "log_discount_bracket": [-100., 100.], "tolerance": tolerance}
+        if diagnostics is not None:
+            diagnostics.append(row)
+        row["endpoint_residuals"] = [residual(-100.), residual(100.)]
+        try:
+            root, result = brentq(residual, -100., 100., xtol=1e-14, full_output=True)
+        except ValueError as exc:
+            row.update(status="FAIL", reason=str(exc))
+            raise
+        error = residual(root)
+        row.update(iterations=result.iterations, calls=result.function_calls, residual=error,
+                   absolute_error=abs(error), relative_error=error/item.price,
+                   status="PASS" if abs(error)<=tolerance else "FAIL")
+        if abs(error) > tolerance:
             raise ValueError("repricing tolerance exceeded")
         discounts.append(np.exp(root))
     return Curve(pillars, discounts)
@@ -69,8 +82,8 @@ def stress(curve, value, scenarios):
     return {name:float(value(curve.shocked(bp)))-base for name,bp in scenarios.items()}
 
 
-def calibration_jacobian(instruments):
-    """Return d(pillar discount)/d(full price), rows by pillar, columns by instrument."""
+def direct_jacobian(instruments):
+    """Direct Jacobian of full prices with respect to pillar discounts."""
     instruments = tuple(instruments)
     curve = bootstrap(instruments)
     knots = np.r_[0., curve.times]
@@ -80,7 +93,13 @@ def calibration_jacobian(instruments):
         allocation = np.column_stack([np.interp(item.times, knots, col) for col in weights.T])
         discounted = curve.discount(item.times) * item.amounts
         price_by_log_discount.append(discounted @ allocation)
-    return np.asarray(curve.discounts)[:, None] * np.linalg.solve(price_by_log_discount, np.eye(len(instruments)))
+    return np.asarray(price_by_log_discount) / np.asarray(curve.discounts)
+
+
+def calibration_jacobian(instruments):
+    """Inverse Jacobian of pillar discounts with respect to full prices."""
+    direct = direct_jacobian(instruments)
+    return np.linalg.solve(direct, np.eye(len(direct)))
 
 
 def market_quote_sensitivity(instruments, value, bump=0.0001):

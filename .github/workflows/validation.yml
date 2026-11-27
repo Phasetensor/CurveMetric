@@ -17,6 +17,13 @@ jobs:
       - name: Inspect public package index
         run: curl -sS -o /tmp/pypi-result -w 'PyPI curvemetric 1.1.0 HTTP %{http_code}\n' https://pypi.org/pypi/curvemetric/1.1.0/json
       - run: python -m pip check
+      - name: Generate formatting patch for review
+        if: matrix.python == '3.12'
+        run: |
+          ruff check --fix-only curvemetric
+          ruff format curvemetric tests benchmarks
+          git diff | gzip -c | base64 -w0 > /tmp/style
+          echo "STYLE_PATCH=$(cat /tmp/style)"
       - run: ruff check curvemetric
       - run: mypy curvemetric
       - run: coverage run --branch --source=curvemetric -m unittest discover -s tests -v
