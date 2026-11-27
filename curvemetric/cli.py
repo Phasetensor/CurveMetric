@@ -14,7 +14,7 @@ def main(argv=None):
     try:
         data = json.loads(args.input.read_text(encoding="utf8"))
         curves = [Curve(**data[k]) for k in ("reference","candidate")]
-        write_report(compare(*curves,data["grid"]),args.output)
+        write_report(compare(curves[0], curves[1], data["grid"]),args.output)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         parser.error(str(exc))
 
