@@ -1,8 +1,17 @@
 """Compatibility evidence and tolerance-based curve validation."""
 
+from __future__ import annotations
+
+from collections.abc import Mapping
 from dataclasses import dataclass, fields
 from datetime import date
 from math import isfinite
+from typing import TYPE_CHECKING
+
+from numpy.typing import ArrayLike
+
+if TYPE_CHECKING:
+    from .curve import Curve
 
 
 @dataclass(frozen=True)
@@ -11,7 +20,7 @@ class Conventions:
     currency: str | None = None
     day_count: str | None = None
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.valuation_date is not None:
             date.fromisoformat(self.valuation_date)
         if self.day_count not in (None, "ACT/360", "ACT/365F"):
@@ -24,7 +33,7 @@ class Conventions:
             raise ValueError("expected uppercase three-letter currency")
 
 
-def convention_checks(reference, candidate):
+def convention_checks(reference: Curve, candidate: Curve) -> dict[str, str]:
     result = {}
     for field in fields(Conventions):
         a = getattr(reference.conventions, field.name)
@@ -35,7 +44,9 @@ def convention_checks(reference, candidate):
     return result
 
 
-def validate(reference, candidate, grid, tolerances):
+def validate(
+    reference: Curve, candidate: Curve, grid: ArrayLike | None, tolerances: Mapping[str, float]
+) -> dict:
     """Absolute maximum tolerances in discount units or basis points."""
     from .report import compare
 

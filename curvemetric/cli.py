@@ -6,7 +6,7 @@ from .curve import Curve
 from .report import compare, write_report
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Compare discount curves on a common grid"
     )

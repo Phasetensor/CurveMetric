@@ -1,16 +1,23 @@
 """Pointwise and integrated curve comparisons and portable reports."""
 
+from __future__ import annotations
+
 import csv
 import html
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
+from numpy.typing import ArrayLike
 
-from .curve import vector
+from .curve import Curve, vector
+
+if TYPE_CHECKING:
+    from pandas import DataFrame
 
 
-def compare(reference, candidate, grid):
+def compare(reference: Curve, candidate: Curve, grid: ArrayLike) -> dict:
     from .validation import convention_checks
 
     checks = convention_checks(reference, candidate)
@@ -47,7 +54,7 @@ def compare(reference, candidate, grid):
     return {"rows": rows, "metrics": metrics, "conventions": checks}
 
 
-def write_report(report, path):
+def write_report(report: dict, path: str | Path) -> None:
     p = Path(path)
     rows = report["rows"]
     if p.suffix == ".json":
@@ -86,7 +93,7 @@ def write_report(report, path):
         raise ValueError("expected .csv, .json or .html")
 
 
-def to_frame(report):
+def to_frame(report: dict) -> DataFrame:
     import pandas as pd
 
     return pd.DataFrame.from_records(report["rows"])
