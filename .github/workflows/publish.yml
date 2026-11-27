@@ -1,0 +1,48 @@
+name: Publish and verify PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        description: GitHub release tag
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download release distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+      - name: Install from PyPI and verify release digests
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version=${TAG#v}
+          for attempt in {1..12}; do
+            if curl -fsS "https://pypi.org/pypi/curvemetric/$version/json" > /tmp/pypi.json; then break; fi
+            sleep 5
+          done
+          python - <<'PY'
+          import hashlib, json, pathlib
+          files = {f["filename"]: f["digests"]["sha256"] for f in json.load(open("/tmp/pypi.json"))["urls"]}
+          for p in pathlib.Path("dist").iterdir():
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == files[p.name]
+          PY
+          python -m venv /tmp/verify
+          /tmp/verify/bin/pip install --index-url https://pypi.org/simple --no-cache-dir "curvemetric==$version"
+          /tmp/verify/bin/python -c 'from curvemetric import Curve; assert abs(Curve([1],[.95]).discount(1)-.95)<1e-12'

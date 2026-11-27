@@ -1,5 +1,7 @@
 """Discount curves on a year-fraction axis. Public rates are decimals."""
 from datetime import date
+from typing import Callable, Any
+from .validation import Conventions
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
 
@@ -37,7 +39,12 @@ def convex_integral(x, left, right):
 class Curve:
     """Immutable-by-interface curve. Input pillars exclude the origin."""
 
-    def __init__(self, times, discounts, method="log_linear_discount", extrapolation="error"):
+    def __init__(self, times, discounts, method="log_linear_discount", extrapolation="error", *, conventions=None):
+        self.conventions = Conventions(**conventions) if isinstance(conventions, dict) else (conventions or Conventions())
+        if not isinstance(self.conventions, Conventions):
+            raise ValueError("expected curve conventions")
+        self._integral: Callable[..., Any]
+        self._slope: Callable[..., Any]
         t, d = vector(times, "times"), vector(discounts, "discounts")
         if len(t) != len(d) or t[0] <= 0 or np.any(np.diff(t) <= 0) or np.any(d <= 0):
             raise ValueError("positive ordered pillars and matching positive discounts required")
@@ -46,14 +53,22 @@ class Curve:
         self._times, self._discounts = tuple(t), tuple(d)
         self._method, self._extrapolation = method, extrapolation
         knots, y = np.r_[0., t], np.r_[0., -np.log(d)]
+        slopes = np.diff(y)/np.diff(knots)
+        def interval(q):
+            return np.minimum(np.searchsorted(t, q, side="right"), len(t)-1)
         if method in ("piecewise_constant_forward", "log_linear_discount"):
+            self._slope = lambda q: slopes[interval(q)]
             self._integral = lambda q: np.interp(q, knots, y)
         elif method == "linear_zero":
+            zero_slopes = np.r_[0., np.diff(y[1:]/t)/np.diff(t)]
+            self._slope = lambda q: np.interp(q,t,y[1:]/t) + q*zero_slopes[interval(q)]
             self._integral = lambda q: q*np.interp(q, t, y[1:]/t)
         elif method == "cubic_spline":
-            self._integral = CubicSpline(knots, y, bc_type="natural")
+            spline = CubicSpline(knots, y, bc_type="natural")
+            self._integral, self._slope = spline, spline.derivative()
         elif method == "pchip":
-            self._integral = PchipInterpolator(knots, y)
+            pchip = PchipInterpolator(knots, y)
+            self._integral, self._slope = pchip, pchip.derivative()
         elif method == "monotone_convex":
             h = np.diff(knots)
             f = np.diff(y)/h
@@ -63,6 +78,24 @@ class Curve:
                 i = min(int(np.searchsorted(t, q)), len(t)-1)
                 x = (q-knots[i])/h[i]
                 return y[i]+h[i]*(f[i]*x+convex_integral(x, ends[i]-f[i], ends[i+1]-f[i]))
+            def slope(q):
+                i = interval(q)
+                x = (q-knots[i])/h[i]
+                left, right = ends[i]-f[i], ends[i+1]-f[i]
+                if left*right > 0:
+                    eta = right/(right+left)
+                    center = -left*right/(left+right)
+                    dev = center + (left-center)*(max(eta-x,0)/eta)**2 + (right-center)*(max(x-eta,0)/(1-eta))**2
+                elif abs(right)>2*abs(left):
+                    eta = (right+2*left)/(right-left)
+                    dev = left+(right-left)*(max(x-eta,0)/(1-eta))**2 if eta<1 else 0.
+                elif abs(left)>2*abs(right):
+                    eta = 3*right/(right-left)
+                    dev = right+(left-right)*(max(eta-x,0)/eta)**2 if eta>0 else 0.
+                else:
+                    dev = left-2*(2*left+right)*x+3*(left+right)*x*x
+                return f[i]+dev
+            self._slope = np.vectorize(slope, otypes=[float])
             self._integral = np.vectorize(integral, otypes=[float])
         else:
             raise ValueError("unknown interpolation method")
@@ -73,7 +106,7 @@ class Curve:
     extrapolation = property(lambda self: self._extrapolation)
 
     @classmethod
-    def from_zero_rates(cls, times, rates, method="log_linear_discount", extrapolation="error", compounding="continuous"):
+    def from_zero_rates(cls, times, rates, method="log_linear_discount", extrapolation="error", compounding="continuous", *, conventions=None):
         t, r = vector(times, "times"), vector(rates, "rates")
         if len(r) != len(t):
             raise ValueError("one rate per pillar required")
@@ -85,7 +118,7 @@ class Curve:
             y = np.log1p(t*r)
         else:
             raise ValueError("invalid compounding or rate domain")
-        return cls(t, np.exp(-y), method, extrapolation)
+        return cls(t, np.exp(-y), method, extrapolation, conventions=conventions)
 
     def _y(self, t):
         q = np.asarray(t, dtype=float)
@@ -113,9 +146,16 @@ class Curve:
             return np.expm1(delta)/span
         raise ValueError("unsupported forward compounding")
 
+    def instantaneous_forward(self, t):
+        """Derivative of -log(discount). Right limit at interior knots, left at final knot."""
+        self._y(t)
+        q = np.asarray(t, dtype=float)
+        last = self.times[-1]
+        return np.where(q > last, self.zero(last), self._slope(np.minimum(q,last)))
+
     def shocked(self, bp):
         shocks = np.broadcast_to(np.asarray(bp, dtype=float), (len(self.times),))
-        return Curve.from_zero_rates(self.times, self.zero(self.times)+shocks*1e-4, self.method, self.extrapolation)
+        return Curve.from_zero_rates(self.times, self.zero(self.times)+shocks*1e-4, self.method, self.extrapolation, conventions=self.conventions)
 
 
 def parametric_rates(times, beta, tau):

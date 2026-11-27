@@ -8,6 +8,10 @@ from .curve import vector
 
 
 def compare(reference, candidate, grid):
+    from .validation import convention_checks
+    checks = convention_checks(reference, candidate)
+    if "FAIL" in checks.values():
+        raise ValueError(f"incompatible curve conventions: {checks}")
     t = vector(grid, "grid")
     if len(t)<2 or min(t)<=0 or np.any(np.diff(t)<=0):
         raise ValueError("two or more increasing positive maturities required")
@@ -25,7 +29,7 @@ def compare(reference, candidate, grid):
         metrics[name] = dict(mae=float(absolute.mean()), rmse=float(np.sqrt(np.mean(delta**2))),
                              max_abs=float(max(absolute)), l1=integral(absolute), l2=integral(delta**2)**.5)
     rows = [dict(time=float(q), **{k:float(v[i]) for k,v in series.items()}) for i,q in enumerate(t)]
-    return {"rows":rows, "metrics":metrics}
+    return {"rows":rows, "metrics":metrics, "conventions":checks}
 
 
 def write_report(report, path):

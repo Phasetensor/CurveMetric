@@ -32,3 +32,7 @@ Run `curvemetric examples/comparison.json report.html` for a standalone report. 
     PYTHONPATH=. python benchmarks/run.py > results.csv
 
 The deterministic benchmark evaluates six interpolation choices, five analytical curve shapes and two pillar densities. The tests also check bootstrap residuals, closed-form DV01, parallel and key-rate shocks, multi-curve coupons, and file outputs.
+
+## Research validation
+
+Version 1.1 adds analytical instantaneous forwards, explicit curve conventions, tolerance-based PASS/FAIL/UNKNOWN verdicts, calibration Jacobians and full-price quote sensitivities. [Validation examples, figures and benchmark methodology](docs/validation.md). [Software citation](CITATION.cff).

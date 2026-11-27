@@ -6,3 +6,10 @@ from .quantlib import from_quantlib
 __all__ = ["Curve", "Instrument", "bootstrap", "compare", "floating_leg_pv", "from_quantlib",
            "parametric_rates", "present_value", "rate_risk", "stress", "to_frame",
            "write_report", "year_fraction"]
+
+from .analytics import calibration_jacobian, market_quote_sensitivity
+from .validation import Conventions, convention_checks, validate
+from .vintage import from_vintage
+
+__all__ += ["calibration_jacobian", "market_quote_sensitivity", "Conventions",
+            "convention_checks", "validate", "from_vintage"]

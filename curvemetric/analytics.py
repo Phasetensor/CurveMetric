@@ -64,3 +64,34 @@ def rate_risk(curve, value, bump_bp=1.):
 def stress(curve, value, scenarios):
     base = float(value(curve))
     return {name:float(value(curve.shocked(bp)))-base for name,bp in scenarios.items()}
+
+
+def calibration_jacobian(instruments):
+    """Return d(pillar discount)/d(full price), rows by pillar, columns by instrument."""
+    instruments = tuple(instruments)
+    curve = bootstrap(instruments)
+    knots = np.r_[0., curve.times]
+    weights = np.eye(len(knots))[:, 1:]
+    price_by_log_discount = []
+    for item in instruments:
+        allocation = np.column_stack([np.interp(item.times, knots, col) for col in weights.T])
+        discounted = curve.discount(item.times) * item.amounts
+        price_by_log_discount.append(discounted @ allocation)
+    return np.asarray(curve.discounts)[:, None] * np.linalg.solve(price_by_log_discount, np.eye(len(instruments)))
+
+
+def market_quote_sensitivity(instruments, value, bump=0.0001):
+    """Central rebootstrap PV derivatives per unit full price, in input quote order."""
+    from dataclasses import replace
+    quotes = list(instruments)
+    if not np.isfinite(bump) or bump <= 0:
+        raise ValueError("positive price bump required")
+    bootstrap(quotes)
+    result = []
+    for i, item in enumerate(quotes):
+        def shocked_value(change):
+            bumped = quotes.copy()
+            bumped[i] = replace(item, price=item.price+change)
+            return value(bootstrap(bumped))
+        result.append((shocked_value(bump)-shocked_value(-bump))/(2*bump))
+    return np.asarray(result)

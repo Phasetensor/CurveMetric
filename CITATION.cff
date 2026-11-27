@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite CurveMetric when using it in research."
+title: CurveMetric
+type: software
+authors:
+  - name: PhaseTensor
+version: 1.1.0
+date-released: 2026-11-27
+license: Apache-2.0
+repository-code: https://github.com/Phasetensor/CurveMetric

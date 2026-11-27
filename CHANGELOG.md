@@ -1,3 +1,3 @@
-# CurveMetric 1.0.0
+# CurveMetric 1.1.0
 
-Initial cumulative release covering the four roadmap milestones. Includes discount, zero and forward diagnostics, six interpolators, calibration by fixed-cash-flow bootstrap, multi-curve pricing, stress scenarios and parallel and key-rate DV01. The distribution includes Python and command-line entry points. The repository contains analytical benchmark data and tests against direct valuation formulas and QuantLib.
+Adds instantaneous forwards, curve convention checks, three-state validation, the calibration Jacobian, full-price market quote sensitivities, and a point-in-time VintageCheck adapter. Adds QuantLib and property-based tests, branch coverage, lint and type checking, reproducible performance measurements and scientific figures.
