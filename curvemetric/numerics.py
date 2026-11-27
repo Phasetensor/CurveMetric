@@ -189,3 +189,19 @@ def extrapolation_sensitivity(curve: Curve, maturities: ArrayLike) -> dict:
         "flat_forward": forward,
         "difference": forward - zero,
     }
+
+
+def least_squares_influence(
+    jacobian: ArrayLike, weights: ArrayLike | None = None
+) -> NDArray:
+    """Local Gauss-Newton parameter response with fixed positive diagonal WLS weights."""
+    j = matrix(jacobian)
+    w = np.ones(len(j)) if weights is None else np.asarray(weights, dtype=float)
+    if w.shape != (len(j),) or not np.isfinite(w).all() or min(w) <= 0:
+        raise ValueError("each quote requires a finite positive weight")
+    root = np.sqrt(w)
+    u, s, vt = np.linalg.svd(j * root[:, None], full_matrices=False)
+    cutoff = max(j.shape) * np.finfo(float).eps * s[0]
+    if len(s) < j.shape[1] or s[-1] <= cutoff:
+        raise ValueError("unidentified parameterization for covariance propagation")
+    return (vt.T / s) @ (u.T * root)

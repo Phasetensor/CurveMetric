@@ -301,3 +301,15 @@ class IndependentReferences(unittest.TestCase):
             )
         finally:
             settings.evaluationDate = previous
+
+
+class WeightedInfluenceTests(unittest.TestCase):
+    def test_redundant_quotes_and_unidentified_parameters(self):
+        from curvemetric.numerics import least_squares_influence
+
+        g = least_squares_influence([[1], [1]], [1, 3])
+        assert_allclose(g, [[0.25, 0.75]])
+        assert_allclose(propagate(g, [[1, 0], [0, 1]])["covariance"], [[0.625]])
+        for j, w in (([[1, 1]], [1]), ([[1]], [-1]), ([[0]], [1])):
+            with self.assertRaises(ValueError):
+                least_squares_influence(j, w)
