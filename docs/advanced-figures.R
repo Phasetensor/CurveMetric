@@ -1,5 +1,5 @@
 d <- read.csv("benchmarks/advanced.csv")
-png("docs/advanced-figures.png",width=2400,height=3200,res=180)
+svg("docs/advanced-figures.svg",width=13.33,height=17.78)
 par(mfrow=c(5,3),mar=c(4,4,3,1),cex.main=.86,cex.axis=.75)
 spec <- list(c("Spectrum","index","singular value"),c("Condition number","exponent","log10 condition"),
  c("Quote sensitivity","pillar","output"),c("Parameter covariance","pillar","pillar"),
