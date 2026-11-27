@@ -53,6 +53,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.resolve.outputs.tag }}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+      - name: Verify GitHub release checksums and public wheel installation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets > /tmp/release.json
+          python - <<'CHECK'
+          import hashlib, json, pathlib
+          assets = json.load(open("/tmp/release.json"))["assets"]
+          by_name = {a["name"]: a for a in assets}
+          for path in pathlib.Path("dist").iterdir():
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              assert by_name[path.name]["digest"] == "sha256:" + digest
+              print(digest, path.name)
+          wheel, = pathlib.Path("dist").glob("*.whl")
+          pathlib.Path("/tmp/cm-wheel-url").write_text(by_name[wheel.name]["url"] + "#sha256=" + by_name[wheel.name]["digest"][7:])
+          CHECK
+          python -m venv /tmp/github-install
+          /tmp/github-install/bin/pip install --no-cache-dir "$(cat /tmp/cm-wheel-url)"
+          cd /tmp
+          /tmp/github-install/bin/python -c 'import os; from importlib.metadata import version; from curvemetric.numerics import stability; assert version("curvemetric") == os.environ["TAG"][1:]; assert stability([[1.]])["rank"] == 1'
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
