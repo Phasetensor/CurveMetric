@@ -1,0 +1,356 @@
+metric,series,x,value
+Spectrum,direct,1.0,1.0
+Spectrum,direct,2.0,1.0
+Spectrum,direct,3.0,1.0
+Spectrum,direct,4.0,1.0
+Spectrum,direct,5.0,1.0
+Condition number,log10,0.0,0.0
+Condition number,log10,3.0,3.0
+Condition number,log10,6.0,6.0
+Condition number,log10,9.0,9.0
+Condition number,log10,12.0,12.0
+Quote sensitivity,0,0.0,0.0
+Quote sensitivity,0,1.0,0.4866806207693771
+Quote sensitivity,0,2.0,0.5136839013893539
+Quote sensitivity,0,3.0,0.0
+Quote sensitivity,0,4.0,0.0
+Quote sensitivity,1,0.0,0.0
+Quote sensitivity,1,1.0,-0.1731218721516948
+Quote sensitivity,1,2.0,-0.18272747035237444
+Quote sensitivity,1,3.0,0.0
+Quote sensitivity,1,4.0,0.0
+Quote sensitivity,2,0.0,0.0
+Quote sensitivity,2,1.0,0.5193656164552647
+Quote sensitivity,2,2.0,-0.5481824110569331
+Quote sensitivity,2,3.0,0.0
+Quote sensitivity,2,4.0,0.0
+Quote sensitivity,3,0.0,0.0
+Quote sensitivity,3,1.0,48.66806207723755
+Quote sensitivity,3,2.0,51.36839013925187
+Quote sensitivity,3,3.0,0.0
+Quote sensitivity,3,4.0,0.0
+Simulation failures,fraction,0.001,0.0
+MC versus delta,0,0.001,0.9896874378214521
+MC versus delta,1,0.001,0.9896483863632743
+MC versus delta,2,0.001,1.0155803944412674
+MC versus delta,3,0.001,0.989687437815358
+Simulation failures,fraction,0.01,0.0
+MC versus delta,0,0.01,1.0027050534815425
+MC versus delta,1,0.01,1.0026526602211452
+MC versus delta,2,0.01,1.0245485093835942
+MC versus delta,3,0.01,1.0027050534753645
+Parameter covariance,0,0.0,0.0001
+Parameter covariance,0,1.0,5e-05
+Parameter covariance,0,2.0,5e-05
+Parameter covariance,0,3.0,5e-05
+Parameter covariance,0,4.0,5e-05
+Parameter covariance,1,0.0,5e-05
+Parameter covariance,1,1.0,0.0001
+Parameter covariance,1,2.0,5e-05
+Parameter covariance,1,3.0,5e-05
+Parameter covariance,1,4.0,5e-05
+Parameter covariance,2,0.0,5e-05
+Parameter covariance,2,1.0,5e-05
+Parameter covariance,2,2.0,0.0001
+Parameter covariance,2,3.0,5e-05
+Parameter covariance,2,4.0,5e-05
+Parameter covariance,3,0.0,5e-05
+Parameter covariance,3,1.0,5e-05
+Parameter covariance,3,2.0,5e-05
+Parameter covariance,3,3.0,0.0001
+Parameter covariance,3,4.0,5e-05
+Parameter covariance,4,0.0,5e-05
+Parameter covariance,4,1.0,5e-05
+Parameter covariance,4,2.0,5e-05
+Parameter covariance,4,3.0,5e-05
+Parameter covariance,4,4.0,0.0001
+MC convergence,PV mean standard error,50.0,0.11162845847842015
+MC convergence,PV mean standard error,200.0,0.058358973131850664
+MC convergence,PV mean standard error,800.0,0.030655950671089643
+MC convergence,PV mean standard error,2000.0,0.0194267366747058
+Scenario zero rates,2.5%,0.5,-0.0027895766976222644
+Scenario zero rates,2.5%,1.0,-0.0027895766976222644
+Scenario zero rates,2.5%,1.5,0.006817513422181203
+Scenario zero rates,2.5%,2.0,0.008656923961334263
+Scenario zero rates,2.5%,2.5,0.013185320381602772
+Scenario zero rates,2.5%,3.0,0.015648733222431262
+Scenario zero rates,2.5%,3.5,0.016612799757399443
+Scenario zero rates,2.5%,4.0,0.017409469810106343
+Scenario zero rates,2.5%,4.5,0.019780930762881285
+Scenario zero rates,2.5%,5.0,0.02161196730432048
+Scenario zero rates,2.5%,5.5,0.023016719156743318
+Scenario zero rates,2.5%,6.0,0.02409903789525348
+Scenario zero rates,2.5%,6.5,0.024677080806444058
+Scenario zero rates,2.5%,7.0,0.0253950192522905
+Scenario zero rates,2.5%,7.5,0.027169433599497892
+Scenario zero rates,2.5%,8.0,0.028532556403938317
+Scenario zero rates,2.5%,8.5,0.029547319663907785
+Scenario zero rates,2.5%,9.0,0.03054349343453636
+Scenario zero rates,2.5%,9.5,0.03139162049541116
+Scenario zero rates,2.5%,10.0,0.032118593178363346
+Scenario zero rates,50%,0.5,0.01730730881614027
+Scenario zero rates,50%,1.0,0.01730730881614027
+Scenario zero rates,50%,1.5,0.018148516682567378
+Scenario zero rates,50%,2.0,0.019117301401183444
+Scenario zero rates,50%,2.5,0.020694384997066936
+Scenario zero rates,50%,3.0,0.021759182413435444
+Scenario zero rates,50%,3.5,0.022500617830376386
+Scenario zero rates,50%,4.0,0.02311603393481703
+Scenario zero rates,50%,4.5,0.024654611094334533
+Scenario zero rates,50%,5.0,0.025842893304549835
+Scenario zero rates,50%,5.5,0.026858026825399187
+Scenario zero rates,50%,6.0,0.02769165185208547
+Scenario zero rates,50%,6.5,0.028377394848408063
+Scenario zero rates,50%,7.0,0.028999762796533907
+Scenario zero rates,50%,7.5,0.030349713075199746
+Scenario zero rates,50%,8.0,0.031521719370922505
+Scenario zero rates,50%,8.5,0.03254581851498329
+Scenario zero rates,50%,9.0,0.03349811804707009
+Scenario zero rates,50%,9.5,0.034296731075851634
+Scenario zero rates,50%,10.0,0.0350575689992438
+Scenario zero rates,97.5%,0.5,0.038195478572402464
+Scenario zero rates,97.5%,1.0,0.038195478572402464
+Scenario zero rates,97.5%,1.5,0.03044526417081676
+Scenario zero rates,97.5%,2.0,0.029453788923543972
+Scenario zero rates,97.5%,2.5,0.027766610879576298
+Scenario zero rates,97.5%,3.0,0.02738774208578179
+Scenario zero rates,97.5%,3.5,0.027636285005366377
+Scenario zero rates,97.5%,4.0,0.027890355451694618
+Scenario zero rates,97.5%,4.5,0.02866436342882442
+Scenario zero rates,97.5%,5.0,0.029435379649361625
+Scenario zero rates,97.5%,5.5,0.030232086924471012
+Scenario zero rates,97.5%,6.0,0.030941123751212846
+Scenario zero rates,97.5%,6.5,0.0316487721315678
+Scenario zero rates,97.5%,7.0,0.03237023496538311
+Scenario zero rates,97.5%,7.5,0.03332046406950058
+Scenario zero rates,97.5%,8.0,0.034217034401861066
+Scenario zero rates,97.5%,8.5,0.03515967554389412
+Scenario zero rates,97.5%,9.0,0.036006193516381166
+Scenario zero rates,97.5%,9.5,0.03693741515852569
+Scenario zero rates,97.5%,10.0,0.037789021252371865
+Simulation failures,fraction,0.05,0.0
+MC versus delta,0,0.05,0.9989725048333771
+MC versus delta,1,0.05,1.0008206316900272
+MC versus delta,2,0.05,1.0249186692912218
+MC versus delta,3,0.05,0.9989725048272221
+Simulation failures,fraction,0.25,0.0050000000000000044
+MC versus delta,0,0.25,1.0136184516595979
+MC versus delta,1,0.25,1.1030898199968884
+MC versus delta,2,0.25,1.169269139757351
+MC versus delta,3,0.25,1.0136184516533528
+PCA loadings,1,1.0,0.4744521272106334
+PCA loadings,1,2.0,0.4606188112142582
+PCA loadings,1,4.0,0.4467854952178828
+PCA loadings,1,7.0,0.43295217922150764
+PCA loadings,1,10.0,0.4191188632251323
+PCA loadings,2,1.0,-0.612286843714043
+PCA loadings,2,2.0,-0.29636179030968823
+PCA loadings,2,4.0,0.019563263094666706
+PCA loadings,2,7.0,0.33548831649902144
+PCA loadings,2,10.0,0.6514133699033761
+Explained variance,fraction,1.0,0.6928533428725681
+Explained variance,fraction,2.0,0.30714665712743194
+Explained variance,fraction,3.0,3.872659005709468e-33
+Explained variance,fraction,4.0,1.5369299756939558e-33
+Explained variance,fraction,5.0,8.731084615527665e-34
+Historical scores,1,0.0,-0.020420591789092005
+Historical scores,1,1.0,4.346713241154602
+Historical scores,1,2.0,2.3606694943418858
+Historical scores,1,3.0,0.4262237065694747
+Historical scores,1,4.0,-0.021672021752809936
+Historical scores,1,5.0,1.7633952773932597
+Historical scores,1,6.0,-1.8611349208822978
+Historical scores,1,7.0,-0.5695531677514074
+Historical scores,1,8.0,-3.6610956986650898
+Historical scores,1,9.0,7.12286347743953
+Historical scores,1,10.0,-0.9682660397800289
+Historical scores,1,11.0,1.328906288050855
+Historical scores,1,12.0,-0.5538355235462997
+Historical scores,1,13.0,-0.8692094967713635
+Historical scores,1,14.0,-5.471197737996189
+Historical scores,1,15.0,0.32107986163271435
+Historical scores,1,16.0,-1.032209490112697
+Historical scores,1,17.0,-2.26622238888205
+Historical scores,1,18.0,0.7005077795049309
+Historical scores,1,19.0,-1.7804926392414344
+Historical scores,1,20.0,-1.2176268409583062
+Historical scores,1,21.0,0.45169476436701467
+Historical scores,1,22.0,2.4680086880403325
+Historical scores,1,23.0,0.8188710765827649
+Historical scores,1,24.0,1.146594325670152
+Historical scores,1,25.0,1.507419055794358
+Historical scores,1,26.0,-1.6876096226592503
+Historical scores,1,27.0,-0.24026670547196186
+Historical scores,1,28.0,-0.5900151940298358
+Historical scores,1,29.0,-1.1746020614663908
+Historical scores,1,30.0,0.014176787620502495
+Historical scores,1,31.0,1.1283228135302572
+Historical scores,1,32.0,-3.0393392062372686
+Historical scores,1,33.0,-0.43740829864144726
+Historical scores,1,34.0,1.4271783645244311
+Historical scores,1,35.0,1.2464663275865309
+Historical scores,1,36.0,1.5130919626979067
+Historical scores,1,37.0,2.126008331591007
+Historical scores,1,38.0,-0.1248530730783355
+Historical scores,1,39.0,2.868182962213847
+Historical scores,1,40.0,-3.252193742452411
+Historical scores,1,41.0,0.757735398094555
+Historical scores,1,42.0,2.0546551407657887
+Historical scores,1,43.0,-0.06672464882383823
+Historical scores,1,44.0,5.568263466003787
+Historical scores,1,45.0,-0.8529150844392286
+Historical scores,1,46.0,1.3210860698026132
+Historical scores,1,47.0,-0.9990636186835242
+Historical scores,1,48.0,0.9069256589779876
+Historical scores,1,49.0,-3.4555709121301836
+Historical scores,1,50.0,-1.9531815153371541
+Historical scores,1,51.0,0.512131569416528
+Historical scores,1,52.0,2.042868417045049
+Historical scores,1,53.0,-1.5846396509468144
+Historical scores,1,54.0,-1.288472512940576
+Historical scores,1,55.0,-3.261486634824796
+Historical scores,1,56.0,2.768926349898737
+Historical scores,1,57.0,-2.3534084839805285
+Historical scores,1,58.0,0.9989606191008044
+Historical scores,1,59.0,-5.363239751139595
+Historical scores,2,0.0,-0.986837824954957
+Historical scores,2,1.0,-0.8830826439538353
+Historical scores,2,2.0,1.4593371843594727
+Historical scores,2,3.0,0.30106992209447064
+Historical scores,2,4.0,0.25847732396857687
+Historical scores,2,5.0,-0.3775412448110304
+Historical scores,2,6.0,-1.0038735523567948
+Historical scores,2,7.0,-0.9068132807575631
+Historical scores,2,8.0,3.4667814600463602
+Historical scores,2,9.0,-0.6635850204887279
+Historical scores,2,10.0,0.0993845944913695
+Historical scores,2,11.0,2.4172807340210536
+Historical scores,2,12.0,-0.5825518242679502
+Historical scores,2,13.0,-2.012015852878564
+Historical scores,2,14.0,-1.867180413621656
+Historical scores,2,15.0,0.5883510920797503
+Historical scores,2,16.0,2.43305279760448
+Historical scores,2,17.0,0.9698063800426517
+Historical scores,2,18.0,0.7358248766452049
+Historical scores,2,19.0,0.45833136351508597
+Historical scores,2,20.0,-1.0430867452950572
+Historical scores,2,21.0,-0.12191205372319255
+Historical scores,2,22.0,1.7302655901296518
+Historical scores,2,23.0,1.4586146555557336
+Historical scores,2,24.0,-1.0856221403284347
+Historical scores,2,25.0,0.023241631306184788
+Historical scores,2,26.0,-0.7353499195939934
+Historical scores,2,27.0,-0.030705871408676515
+Historical scores,2,28.0,-2.7922540672209823
+Historical scores,2,29.0,-0.5491874601814516
+Historical scores,2,30.0,0.6382228873511173
+Historical scores,2,31.0,2.094738834463269
+Historical scores,2,32.0,0.28102391729509524
+Historical scores,2,33.0,0.588116265235221
+Historical scores,2,34.0,-0.5345885382038874
+Historical scores,2,35.0,-2.0416383372489983
+Historical scores,2,36.0,0.9561513392274014
+Historical scores,2,37.0,1.3261667203395942
+Historical scores,2,38.0,1.6318625676308673
+Historical scores,2,39.0,0.5775967562601693
+Historical scores,2,40.0,-2.152543321210553
+Historical scores,2,41.0,-1.2161793401289085
+Historical scores,2,42.0,-0.5999048315959685
+Historical scores,2,43.0,-0.09922460097077176
+Historical scores,2,44.0,0.39714261158791114
+Historical scores,2,45.0,-0.0074940621707259856
+Historical scores,2,46.0,-0.024599271943989153
+Historical scores,2,47.0,-2.2083170277003954
+Historical scores,2,48.0,-5.449094936481243
+Historical scores,2,49.0,2.412543532738629
+Historical scores,2,50.0,-0.09253561475450091
+Historical scores,2,51.0,-1.899439895768838
+Historical scores,2,52.0,-0.43625889703003423
+Historical scores,2,53.0,1.2582453481435651
+Historical scores,2,54.0,2.242495197777501
+Historical scores,2,55.0,0.4674157729935823
+Historical scores,2,56.0,2.6809093796625123
+Historical scores,2,57.0,-0.13916509991590695
+Historical scores,2,58.0,-1.65077610820751
+Historical scores,2,59.0,0.24090906260860764
+PCA reconstruction,max absolute,0.0,1.3322676295501878e-15
+Pricing attribution,cash flows,1.0,-0.0009828979396728776
+Pricing attribution,cash flows,2.0,-0.00077001633917817
+Pricing attribution,cash flows,4.0,0.002921072713552908
+Pricing attribution,cash flows,7.0,-0.003424771345471367
+Pricing attribution,cash flows,10.0,-0.715199892063606
+Key rate DV01,PV loss per bp,1.0,0.00019662873724968222
+Key rate DV01,PV loss per bp,2.0,0.0003850851789266585
+Key rate DV01,PV loss per bp,4.0,0.0007296841390953546
+Key rate DV01,PV loss per bp,7.0,0.0011427896313236374
+Key rate DV01,PV loss per bp,10.0,0.07187819713100652
+Stress scenarios,up,1.0,20.0
+Stress scenarios,up,2.0,20.0
+Stress scenarios,up,4.0,20.0
+Stress scenarios,up,7.0,20.0
+Stress scenarios,up,10.0,20.0
+Stress scenarios,down,1.0,-20.0
+Stress scenarios,down,2.0,-20.0
+Stress scenarios,down,4.0,-20.0
+Stress scenarios,down,7.0,-20.0
+Stress scenarios,down,10.0,-20.0
+Stress scenarios,steepen,1.0,-20.0
+Stress scenarios,steepen,2.0,-15.555555555555555
+Stress scenarios,steepen,4.0,-6.666666666666668
+Stress scenarios,steepen,7.0,6.666666666666665
+Stress scenarios,steepen,10.0,20.0
+Stress scenarios,flatten,1.0,20.0
+Stress scenarios,flatten,2.0,15.555555555555555
+Stress scenarios,flatten,4.0,6.666666666666668
+Stress scenarios,flatten,7.0,-6.666666666666665
+Stress scenarios,flatten,10.0,-20.0
+Stress scenarios,short,1.0,20.0
+Stress scenarios,short,2.0,17.77777777777778
+Stress scenarios,short,4.0,13.333333333333336
+Stress scenarios,short,7.0,6.666666666666668
+Stress scenarios,short,10.0,0.0
+Stress scenarios,long,1.0,0.0
+Stress scenarios,long,2.0,2.2222222222222223
+Stress scenarios,long,4.0,6.666666666666666
+Stress scenarios,long,7.0,13.333333333333332
+Stress scenarios,long,10.0,20.0
+Stress scenarios,pillar_0,1.0,20.0
+Stress scenarios,pillar_0,2.0,0.0
+Stress scenarios,pillar_0,4.0,0.0
+Stress scenarios,pillar_0,7.0,0.0
+Stress scenarios,pillar_0,10.0,0.0
+Stress scenarios,pillar_1,1.0,0.0
+Stress scenarios,pillar_1,2.0,20.0
+Stress scenarios,pillar_1,4.0,0.0
+Stress scenarios,pillar_1,7.0,0.0
+Stress scenarios,pillar_1,10.0,0.0
+Stress scenarios,pillar_2,1.0,0.0
+Stress scenarios,pillar_2,2.0,0.0
+Stress scenarios,pillar_2,4.0,20.0
+Stress scenarios,pillar_2,7.0,0.0
+Stress scenarios,pillar_2,10.0,0.0
+Stress scenarios,pillar_3,1.0,0.0
+Stress scenarios,pillar_3,2.0,0.0
+Stress scenarios,pillar_3,4.0,0.0
+Stress scenarios,pillar_3,7.0,20.0
+Stress scenarios,pillar_3,10.0,0.0
+Stress scenarios,pillar_4,1.0,0.0
+Stress scenarios,pillar_4,2.0,0.0
+Stress scenarios,pillar_4,4.0,0.0
+Stress scenarios,pillar_4,7.0,0.0
+Stress scenarios,pillar_4,10.0,20.0
+Interpolation diagnostics,spline derivative error,4.0,9.917010800768178e-06
+Interpolation diagnostics,spline derivative error,8.0,2.4792527005476628e-06
+Interpolation diagnostics,spline derivative error,16.0,6.198131761517289e-07
+Interpolation diagnostics,spline derivative error,32.0,1.549532955349986e-07
+Quote bump convergence,max change,0.01,1.4210854715202004e-12
+Quote bump convergence,max change,0.001,1.4210854715202004e-11
+Quote bump convergence,max change,0.0001,7.105427357601002e-11
+Parametric calibration,trf,0.0,6.938893903907228e-18
+Parametric calibration,dogbox,0.0,0.0
+Multi-curve PV,projection discount ratio,0.0,8.629612977251696
+Portfolio scenario P&L,parallel 10bp,0.0,0.3641133476384013
+Runtime ms,bootstrap,0.0,1.550958
+Peak traced bytes,bootstrap,0.0,9465.0
+Runtime ms,PCA,0.0,0.027417
+Peak traced bytes,PCA,0.0,15816.0
