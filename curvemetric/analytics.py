@@ -1,7 +1,9 @@
 """Calibration, valuation and risk for deterministic cash-flow schedules."""
 from dataclasses import dataclass
+
 import numpy as np
 from scipy.optimize import brentq
+
 from .curve import Curve, vector
 
 
@@ -23,7 +25,8 @@ def bootstrap(instruments, tolerance=1e-10):
     """Sequential log-discount solve for positive fixed payments, in maturity order."""
     if not np.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("positive tolerance required")
-    pillars, discounts = [], []
+    pillars: list[float] = []
+    discounts: list[float] = []
     for item in instruments:
         t, a = vector(item.times, "times"), vector(item.amounts, "amounts")
         if (t.shape != a.shape or np.any(np.diff(t)<=0) or min(t)<=0 or min(a)<0
@@ -31,9 +34,9 @@ def bootstrap(instruments, tolerance=1e-10):
                 or (pillars and t[-1]<=pillars[-1])):
             raise ValueError("invalid instrument or maturity order")
         pillars.append(t[-1])
-        def residual(log_discount):
+        def residual(log_discount, t=t, a=a, price=item.price):
             candidate = Curve(pillars, [*discounts, np.exp(log_discount)])
-            return present_value(candidate, t, a)-item.price
+            return present_value(candidate, t, a)-price
         root = brentq(residual, -100., 100., xtol=1e-14)
         if abs(residual(root)) > tolerance:
             raise ValueError("repricing tolerance exceeded")
@@ -89,7 +92,7 @@ def market_quote_sensitivity(instruments, value, bump=0.0001):
     bootstrap(quotes)
     result = []
     for i, item in enumerate(quotes):
-        def shocked_value(change):
+        def shocked_value(change, i=i, item=item):
             bumped = quotes.copy()
             bumped[i] = replace(item, price=item.price+change)
             return value(bootstrap(bumped))

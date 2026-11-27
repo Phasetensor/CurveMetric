@@ -3,7 +3,9 @@ import csv
 import html
 import json
 from pathlib import Path
+
 import numpy as np
+
 from .curve import vector
 
 
@@ -26,8 +28,8 @@ def compare(reference, candidate, grid):
         absolute = np.abs(delta)
         def integral(y):
             return float(np.sum(np.diff(t)*(y[1:]+y[:-1])/2))
-        metrics[name] = dict(mae=float(absolute.mean()), rmse=float(np.sqrt(np.mean(delta**2))),
-                             max_abs=float(max(absolute)), l1=integral(absolute), l2=integral(delta**2)**.5)
+        metrics[name] = {"mae":float(absolute.mean()), "rmse":float(np.sqrt(np.mean(delta**2))),
+                             "max_abs":float(max(absolute)), "l1":integral(absolute), "l2":integral(delta**2)**.5}
     rows = [dict(time=float(q), **{k:float(v[i]) for k,v in series.items()}) for i,q in enumerate(t)]
     return {"rows":rows, "metrics":metrics, "conventions":checks}
 

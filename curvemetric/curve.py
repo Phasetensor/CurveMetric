@@ -1,9 +1,12 @@
 """Discount curves on a year-fraction axis. Public rates are decimals."""
+from collections.abc import Callable
 from datetime import date
-from typing import Callable, Any
-from .validation import Conventions
+from typing import Any
+
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
+
+from .validation import Conventions
 
 
 def vector(values, name):
@@ -42,7 +45,7 @@ class Curve:
     def __init__(self, times, discounts, method="log_linear_discount", extrapolation="error", *, conventions=None):
         self.conventions = Conventions(**conventions) if isinstance(conventions, dict) else (conventions or Conventions())
         if not isinstance(self.conventions, Conventions):
-            raise ValueError("expected curve conventions")
+            raise TypeError("expected curve conventions")
         self._integral: Callable[..., Any]
         self._slope: Callable[..., Any]
         t, d = vector(times, "times"), vector(discounts, "discounts")

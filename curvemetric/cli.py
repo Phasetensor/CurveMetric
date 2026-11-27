@@ -1,6 +1,7 @@
 import argparse
 import json
 from pathlib import Path
+
 from .curve import Curve
 from .report import compare, write_report
 
