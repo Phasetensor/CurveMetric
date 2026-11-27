@@ -1,4 +1,4 @@
-# Advanced development (unreleased)
+# CurveMetric 1.5.0
 
 Four internal milestones add calibration stability and uncertainty, analytical and scenario diagnostics, historical factor analytics, parametric fitting and fixed-income portfolio tests. See docs/advanced.md and ROADMAP.md for assumptions and evidence.
 

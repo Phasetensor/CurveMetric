@@ -51,3 +51,7 @@ The baseline GitHub tag v1.1.0 resolves to 56a1a02. The development candidate br
 | API and optional dependency review | 4cf83fb | Python 3.12 measured 99.490% statement coverage and 98.347% branch coverage; see CI for per-module missing lines |
 
 The advanced milestones share one cumulative test suite and coverage denominator. There is no separate per-milestone coverage estimate. Version 1.5.0.dev0 identifies the development distribution. Final GitHub tagging and PyPI publication remain pending owner approval and publisher authorization.
+
+## Release decision
+
+The project owner approved the cumulative 1.5.0 release on 2026-11-27. The release workflow validates the stable distributions before tagging. PyPI availability is tracked independently by the publishing workflow.
