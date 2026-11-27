@@ -1,11 +1,34 @@
 # CurveMetric
 
-Financial Curve Diagnostics & Numerical Validation
+Financial curve diagnostics and numerical validation for Python 3.11+. Compare two term structures on a common maturity grid and measure the effect on cash-flow present values. NumPy and SciPy power the core. QuantLib and pandas are optional.
 
-CurveMetric is a planned Python library for quantitative researchers comparing financial curves. Its first milestone addresses a practical question: when two curves use the same market inputs, where do discount factors, zero rates and forward rates diverge, and how much does that change the present value of a cash-flow schedule?
+## Install from source
 
-## Development status
+    git clone https://github.com/Phasetensor/CurveMetric.git
+    cd CurveMetric
+    python -m pip install .
 
-The repository is at the planning stage. The target package name is `curvemetric`. The planned scientific stack is Python 3.11+, NumPy, SciPy and pandas. QuantLib integration is optional and scheduled for v0.2.0.
+For QuantLib curve sampling or pandas tables, install with `python -m pip install '.[quantlib,tables]'`.
 
-See the [release roadmap](ROADMAP.md). Licensed under [Apache 2.0](LICENSE).
+## Example
+
+    from curvemetric import Curve, compare, present_value
+
+    pillars = [1, 3, 5]
+    rates = [0.02, 0.03, 0.04]
+    a = Curve.from_zero_rates(pillars, rates)
+    b = Curve.from_zero_rates(pillars, rates, "linear_zero")
+    report = compare(a, b, [1, 2, 3, 4, 5])
+    print(report["metrics"]["zero_bp"])
+    print(present_value(b, [2, 5], [4, 104]) - present_value(a, [2, 5], [4, 104]))
+
+Run `curvemetric examples/comparison.json report.html` for a standalone report. Choose a .csv suffix for pointwise data or .json for data and summary statistics.
+
+[API and numerical conventions](docs/methods.md) · [Roadmap](ROADMAP.md) · [Benchmark results](benchmarks/results.csv) · [Apache 2.0](LICENSE)
+
+## Reproduce validation
+
+    python -m unittest discover -s tests -v
+    PYTHONPATH=. python benchmarks/run.py > results.csv
+
+The deterministic benchmark evaluates six interpolation choices, five analytical curve shapes and two pillar densities. The tests also check bootstrap residuals, closed-form DV01, parallel and key-rate shocks, multi-curve coupons, and file outputs.

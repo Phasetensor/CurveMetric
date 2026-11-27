@@ -1,0 +1,66 @@
+"""Calibration, valuation and risk for deterministic cash-flow schedules."""
+from dataclasses import dataclass
+import numpy as np
+from scipy.optimize import brentq
+from .curve import Curve, vector
+
+
+@dataclass(frozen=True)
+class Instrument:
+    times: tuple[float, ...]
+    amounts: tuple[float, ...]
+    price: float
+
+
+def present_value(curve, times, amounts):
+    t, a = vector(times, "times"), vector(amounts, "amounts")
+    if t.shape != a.shape:
+        raise ValueError("one amount per payment time required")
+    return float(curve.discount(t) @ a)
+
+
+def bootstrap(instruments, tolerance=1e-10):
+    """Sequential log-discount solve for positive fixed payments, in maturity order."""
+    if not np.isfinite(tolerance) or tolerance <= 0:
+        raise ValueError("positive tolerance required")
+    pillars, discounts = [], []
+    for item in instruments:
+        t, a = vector(item.times, "times"), vector(item.amounts, "amounts")
+        if (t.shape != a.shape or np.any(np.diff(t)<=0) or min(t)<=0 or min(a)<0
+                or a[-1]<=0 or not np.isfinite(item.price) or item.price<=0
+                or (pillars and t[-1]<=pillars[-1])):
+            raise ValueError("invalid instrument or maturity order")
+        pillars.append(t[-1])
+        def residual(log_discount):
+            candidate = Curve(pillars, [*discounts, np.exp(log_discount)])
+            return present_value(candidate, t, a)-item.price
+        root = brentq(residual, -100., 100., xtol=1e-14)
+        if abs(residual(root)) > tolerance:
+            raise ValueError("repricing tolerance exceeded")
+        discounts.append(np.exp(root))
+    return Curve(pillars, discounts)
+
+
+def floating_leg_pv(discount, projection, starts, ends, payments, notionals, accruals, spread=0.):
+    """Simple forwards use supplied accruals, then discounted coupons pay at payments."""
+    s,e,p,n,a = [vector(v,"schedule") for v in (starts,ends,payments,notionals,accruals)]
+    if (any(v.shape != s.shape for v in (e,p,n,a)) or np.any(e<=s)
+            or np.any(p<e) or np.any(a<=0) or not np.isfinite(spread)):
+        raise ValueError("invalid floating schedule")
+    growth = np.expm1(projection.forward(s,e)*(e-s))
+    return present_value(discount, p, n*(growth+spread*a))
+
+
+def rate_risk(curve, value, bump_bp=1.):
+    """Central signed PV loss per +1 bp, parallel and by zero-rate pillar."""
+    if not np.isfinite(bump_bp) or bump_bp<=0:
+        raise ValueError("positive bump required")
+    def dv01(shock):
+        return float((value(curve.shocked(-shock))-value(curve.shocked(shock)))/(2*bump_bp))
+    keys = [dv01(row) for row in np.eye(len(curve.times))*bump_bp]
+    return {"parallel_dv01":dv01(bump_bp), "key_rate_dv01":keys}
+
+
+def stress(curve, value, scenarios):
+    base = float(value(curve))
+    return {name:float(value(curve.shocked(bp)))-base for name,bp in scenarios.items()}

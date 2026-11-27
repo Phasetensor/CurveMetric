@@ -1,8 +1,10 @@
-# Release roadmap
+# CurveMetric roadmap
 
-| Target | Scope | Verification goal |
+| Milestone | Implemented scope | Reproduction |
 | --- | --- | --- |
-| v0.1.0 | Curve representation, discount factors, zero and forward rates, interpolation, curve comparison, input validation and pricing impact | Reproduce an analytical reference curve, compare interpolants on a common maturity grid and measure the change in present value for a fixed cash-flow schedule. Publish reproducible benchmarks. |
-| v0.2.0 | Bootstrapping, calibration diagnostics, sensitivities, stress scenarios and optional QuantLib integration | Reprice calibration instruments and compare sensitivities with independently calculated reference values under documented conventions. |
-| v0.3.0 | Multi-curve analysis, key-rate risk, numerical stability and reporting | Exercise separate projection and discount curves and report how tenor-specific shocks affect valuation. |
-| v1.0.0 | Stable public API, consolidated benchmarks, scientific documentation and validation | Publish the API contract, assumptions, benchmark inputs and results so users can reproduce validation from a clean environment. |
+| v0.1.0 | Discount, zero and interval forward curves, six interpolation choices, comparison metrics and cash-flow pricing | Run the analytical benchmark and the CLI example. |
+| v0.2.0 | Fixed-cash-flow bootstrap, repricing, central-difference sensitivities, stress scenarios and optional QuantLib sampling | Run calibration, risk and optional integration tests. |
+| v0.3.0 | Separate projection and discount curves, key-rate DV01, perturbation experiments and HTML/CSV/JSON reporting | Run projection, stress and report tests. Inspect the perturbation field in benchmark results. |
+| v1.0.0 | Public API, numerical conventions, deterministic benchmark dataset and validation suite | Install the package and follow README reproduction commands. |
+
+The milestones describe the cumulative source implementation. See the repository releases and package index for distribution status.

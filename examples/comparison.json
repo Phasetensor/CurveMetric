@@ -1,0 +1,1 @@
+{"reference":{"times":[1,3,5],"discounts":[0.98,0.91,0.82]},"candidate":{"times":[1,3,5],"discounts":[0.98,0.91,0.82],"method":"linear_zero"},"grid":[0.5,1,2,3,4,5]}

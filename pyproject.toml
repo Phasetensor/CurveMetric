@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curvemetric"
+version = "1.0.0"
+description = "Financial curve diagnostics and numerical validation"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+quantlib = ["QuantLib>=1.32"]
+tables = ["pandas>=2"]
+
+[project.scripts]
+curvemetric = "curvemetric.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Phasetensor/CurveMetric"
+
+[tool.setuptools]
+packages = ["curvemetric"]
