@@ -38,3 +38,7 @@ The deterministic benchmark evaluates six interpolation choices, five analytical
 Version 1.1 adds analytical instantaneous forwards, explicit curve conventions, tolerance-based PASS/FAIL/UNKNOWN verdicts, calibration Jacobians and full-price quote sensitivities. [Validation examples, figures and benchmark methodology](docs/validation.md). [Software citation](CITATION.cff).
 
 The 1.1.0 CI run on Python 3.12 measured **89% combined statement and branch coverage** (344 statements, 27 missed, 110 branches, 22 partial). [Measured run](https://github.com/Phasetensor/CurveMetric/actions/runs/45994664908/job/140490942043).
+
+## Advanced development branch
+
+[Advanced scientific methods, reproducible figures and results](docs/advanced.md) · [Module traceability and release gates](ROADMAP.md). The advanced APIs are available in curvemetric.numerics, curvemetric.model_validation, curvemetric.statistics and curvemetric.portfolio.

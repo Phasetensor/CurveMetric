@@ -8,3 +8,31 @@
 | v1.0.0 | Public API, numerical conventions, deterministic benchmark dataset and validation suite | Install the package and follow README reproduction commands. |
 
 The milestones describe the cumulative source implementation. See the repository releases and package index for distribution status.
+
+## Advanced internal milestones
+
+Status uses Planned, Implemented, Tested, Validated (against a stated reference), Released and Blocked. The development candidate uses 1.x additive APIs. None of these four internal milestones is independently published.
+
+| Milestone and module | Implementation | Reference or acceptance test | Status and scope |
+| --- | --- | --- | --- |
+| 1.2 Stability | numerics.stability, analytics.direct_jacobian | rank-one system, scaled diagonal, controlled residual | Validated on synthetic matrices |
+| 1.2 Propagation | numerics.propagate, observable_jacobian | correlated singular covariance, MC comparison | Validated locally to first order |
+| 1.2 Bootstrap | numerics.calibration_report | analytical coupon Jacobian and failed bracket | Tested for full prices |
+| 1.2 Interpolation | numerics.interpolation_audit, extrapolation_sensitivity | six methods, three signed-rate families | Tested on finite grids |
+| 1.3 Market risk | portfolio.calibrate_market, quote_risk | five instrument forms, external discounting | Validated for documented schedules |
+| 1.3 Attribution | model_validation.attribution, dual_attribution | payment identity and interaction reconciliation | Validated on synthetic payments |
+| 1.3 Regression | model_validation.snapshot, regression | exact match, breach and missing series | Tested |
+| 1.3 Arbitrage diagnostics | model_validation.economic_checks | negative-rate controls and failed repricing | Tested under explicit policies |
+| 1.4 Monte Carlo | statistics.simulate | normal variance, failure frequency, failed draws | Validated for seeded examples |
+| 1.4 PCA | statistics.pca, rolling_factors | rank-one and rank-two reconstruction | Validated on synthetic factors |
+| 1.4 History | statistics.history and existing VintageCheck adapter | irregular spacing and dated-curve checks | Tested on synthetic history |
+| 1.4 Parametric fit | statistics.fit_parametric | two optimizers and two known model families | Validated on synthetic rates |
+| 1.5 Multi-curve | portfolio.multicurve, calibrate_market | projection calibration with fixed discount curve | Tested on supported schedules |
+| 1.5 Portfolio | portfolio.portfolio | position aggregation, currency constraint and scenario reconciliation | Tested |
+| 1.5 Stress | portfolio.stress_shapes, historical and PCA shock arrays | tenor shocks and full repricing | Tested for illustrative shocks |
+
+## Release checklist
+
+Baseline main 68aa971 and GitHub release v1.1.0. Baseline CI reran 17 tests on 3.11–3.13. Python 3.12 covered 317/344 statements and 86/110 branches. Ruff, Mypy and dependency resolution passed. The public PyPI JSON endpoint returned 404 for 1.1.0. Therefore an artifact hash match for that version was unavailable. [Baseline job](https://github.com/Phasetensor/CurveMetric/actions/jobs/140498566017).
+
+Before final publication require passing branch checks, separate statement and branch coverage thresholds, wheel and sdist validation, a clean external installation, and project-owner approval. When approved, publish an unused release version and verify both distribution hashes and installation from PyPI. OIS projection, cross-currency FX aggregation and jurisdiction-specific IRRBB scenarios are outside the verified scope.

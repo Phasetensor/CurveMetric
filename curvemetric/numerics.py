@@ -176,11 +176,16 @@ def interpolation_audit(curve: Curve, subdivisions: int = 16) -> dict:
 
 def extrapolation_sensitivity(curve: Curve, maturities: ArrayLike) -> dict:
     """Compare terminal-zero and terminal instantaneous-forward continuations analytically."""
-    t = np.asarray(maturities,dtype=float)
+    t = np.asarray(maturities, dtype=float)
     last = curve.times[-1]
-    if t.ndim != 1 or not len(t) or not np.isfinite(t).all() or min(t)<last:
+    if t.ndim != 1 or not len(t) or not np.isfinite(t).all() or min(t) < last:
         raise ValueError("finite maturities at or beyond the last pillar required")
     d = curve.discounts[-1]
-    zero = d*np.exp(-curve.zero(last)*(t-last))
-    forward = d*np.exp(-curve.instantaneous_forward(last)*(t-last))
-    return {"times":t,"flat_zero":zero,"flat_forward":forward,"difference":forward-zero}
+    zero = d * np.exp(-curve.zero(last) * (t - last))
+    forward = d * np.exp(-curve.instantaneous_forward(last) * (t - last))
+    return {
+        "times": t,
+        "flat_zero": zero,
+        "flat_forward": forward,
+        "difference": forward - zero,
+    }

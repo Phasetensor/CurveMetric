@@ -191,21 +191,36 @@ def fit_parametric(
 def rolling_factors(changes: ArrayLike, window: int, components: int) -> list[dict]:
     """Trailing-window subspace angles are invariant to sign flips and basis rotations."""
     x = matrix(changes)
-    if not 2 <= window <= len(x) or not 1 <= components <= min(window-1,x.shape[1]):
+    if not 2 <= window <= len(x) or not 1 <= components <= min(window - 1, x.shape[1]):
         raise ValueError("invalid rolling PCA dimensions")
     records = []
     previous = None
-    for end in range(window, len(x)+1):
-        sample = x[end-window:end]
-        if np.all(sample==sample[0]):
-            records.append({"end_index":end-1,"status":"UNKNOWN","reason":"zero variance"})
+    for end in range(window, len(x) + 1):
+        sample = x[end - window : end]
+        if np.all(sample == sample[0]):
+            records.append(
+                {"end_index": end - 1, "status": "UNKNOWN", "reason": "zero variance"}
+            )
             previous = None
             continue
-        model = pca(sample,components)
+        model = pca(sample, components)
         loads = model["loadings"]
-        angles = None if previous is None else np.arccos(np.clip(np.linalg.svd(previous@loads.T,compute_uv=False),0,1))
-        records.append({"end_index":end-1,"status":"PASS","subspace_angles_rad":angles,
-                        "eigenvalue_gaps":-np.diff(model["eigenvalues"]),"model":model,
-                        "total_change_variance":float(sum(model["eigenvalues"]))})
+        angles: NDArray | None = (
+            None
+            if previous is None
+            else np.arccos(
+                np.clip(np.linalg.svd(previous @ loads.T, compute_uv=False), 0, 1)
+            )
+        )
+        records.append(
+            {
+                "end_index": end - 1,
+                "status": "PASS",
+                "subspace_angles_rad": angles,
+                "eigenvalue_gaps": -np.diff(model["eigenvalues"]),
+                "model": model,
+                "total_change_variance": float(sum(model["eigenvalues"])),
+            }
+        )
         previous = loads
     return records

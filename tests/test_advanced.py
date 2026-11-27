@@ -223,13 +223,16 @@ class FactorStabilityTests(unittest.TestCase):
     def test_rolling_factors_and_tail(self):
         from curvemetric.statistics import rolling_factors
         from curvemetric.numerics import extrapolation_sensitivity
-        x = np.arange(8)[:,None]*np.array([[1.,2.,3.]])
-        rows = rolling_factors(x,4,1)
-        assert_allclose(rows[-1]["subspace_angles_rad"],0,atol=1e-7)
-        self.assertEqual(rolling_factors(x*0,4,1)[0]["status"],"UNKNOWN")
-        with self.assertRaises(ValueError): rolling_factors(x,1,1)
-        c = Curve.from_zero_rates([1,2],[.02,.05])
-        tail = extrapolation_sensitivity(c,[2,3])
-        assert_allclose(tail["difference"][0],0)
-        self.assertLess(tail["difference"][1],0)
-        with self.assertRaises(ValueError): extrapolation_sensitivity(c,[1])
+
+        x = np.arange(8)[:, None] * np.array([[1.0, 2.0, 3.0]])
+        rows = rolling_factors(x, 4, 1)
+        assert_allclose(rows[-1]["subspace_angles_rad"], 0, atol=1e-7)
+        self.assertEqual(rolling_factors(x * 0, 4, 1)[0]["status"], "UNKNOWN")
+        with self.assertRaises(ValueError):
+            rolling_factors(x, 1, 1)
+        c = Curve.from_zero_rates([1, 2], [0.02, 0.05])
+        tail = extrapolation_sensitivity(c, [2, 3])
+        assert_allclose(tail["difference"][0], 0)
+        self.assertLess(tail["difference"][1], 0)
+        with self.assertRaises(ValueError):
+            extrapolation_sensitivity(c, [1])
