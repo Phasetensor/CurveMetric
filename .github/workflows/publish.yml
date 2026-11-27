@@ -89,7 +89,9 @@ jobs:
           python - <<'PY'
           import hashlib, json, pathlib
           files = {f["filename"]: f["digests"]["sha256"] for f in json.load(open("/tmp/pypi.json"))["urls"]}
-          for p in pathlib.Path("dist").iterdir():
+          artifacts = [*pathlib.Path("dist").glob("*.whl"), *pathlib.Path("dist").glob("*.tar.gz")]
+          assert len(artifacts) == 2 and set(files) == {p.name for p in artifacts}
+          for p in artifacts:
               assert hashlib.sha256(p.read_bytes()).hexdigest() == files[p.name]
           PY
           python -m venv /tmp/verify
