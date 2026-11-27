@@ -1,19 +1,47 @@
 name: Publish and verify PyPI
 on:
+  push:
+    branches: [main]
+    paths: [.github/pypi-release]
   workflow_dispatch:
     inputs:
       tag:
         required: true
         description: GitHub release tag
         type: string
-  workflow_call:
-    inputs:
-      tag:
-        required: true
-        type: string
+  workflow_run:
+    workflows: [Validation]
+    branches: [main]
+    types: [completed]
 permissions: {}
 jobs:
+  resolve:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANUAL_TAG: ${{ inputs.tag }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tag=$(gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/.github/pypi-release?ref=$GITHUB_SHA")
+          elif [[ -n "$MANUAL_TAG" ]]; then
+            tag="$MANUAL_TAG"
+          else
+            tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)
+            [[ "$sha" == "$VERIFIED_SHA" ]] || exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
   publish:
+    needs: resolve
+    if: needs.resolve.outputs.tag != ''
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -23,14 +51,14 @@ jobs:
       - name: Download release distributions
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ needs.resolve.outputs.tag }}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
       - name: Install from PyPI and verify release digests
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ needs.resolve.outputs.tag }}
         run: |
           version=${TAG#v}
           for attempt in {1..12}; do

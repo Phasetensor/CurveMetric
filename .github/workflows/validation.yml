@@ -47,11 +47,3 @@ jobs:
         run: |
           version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
           gh release create "v$version" dist/* --target "$GITHUB_SHA" --title "CurveMetric $version" --notes-file CHANGELOG.md
-  pypi:
-    needs: release
-    permissions:
-      contents: read
-      id-token: write
-    uses: ./.github/workflows/publish.yml
-    with:
-      tag: ${{ needs.release.outputs.tag }}
