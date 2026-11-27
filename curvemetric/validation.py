@@ -45,7 +45,10 @@ def convention_checks(reference: Curve, candidate: Curve) -> dict[str, str]:
 
 
 def validate(
-    reference: Curve, candidate: Curve, grid: ArrayLike | None, tolerances: Mapping[str, float]
+    reference: Curve,
+    candidate: Curve,
+    grid: ArrayLike | None,
+    tolerances: Mapping[str, float],
 ) -> dict:
     """Absolute maximum tolerances in discount units or basis points."""
     from .report import compare

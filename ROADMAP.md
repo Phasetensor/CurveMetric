@@ -38,3 +38,16 @@ Baseline main 68aa971 and GitHub release v1.1.0. Baseline CI reran 17 tests on 3
 Before final publication require passing branch checks, separate statement and branch coverage thresholds, wheel and sdist validation, a clean external installation, and project-owner approval. When approved, publish an unused release version and verify both distribution hashes and installation from PyPI. OIS projection, cross-currency FX aggregation and jurisdiction-specific IRRBB scenarios are outside the verified scope.
 
 The baseline GitHub tag v1.1.0 resolves to 56a1a02. The development candidate branches from the later main commit 68aa971. Release assets exist on GitHub. Public PyPI verification of v1.1.0 could not proceed past the HTTP 404 lookup. These are distinct distribution states.
+
+## Execution ledger
+
+| Checkpoint | Commit | Executed evidence |
+| --- | --- | --- |
+| Audit | 7657dbc | 17 tests per Python version, package-index lookup, separate branch and statement counts |
+| Internal 1.2–1.5 implementation | 865b309 | Fifteen modules implemented as cumulative changes; tests/test_advanced.py maps synthetic reference cases to each module |
+| Benchmark consolidation | bd28618 | Reproducible run data in benchmarks/advanced.csv, generated scientific figures and adverse scenarios |
+| Validation and packaging | 0c1be78 | Separate coverage gates, source manifest, wheel install outside source and Twine checks |
+| Expanded independent checks | 26dc8cc | 33 tests per Python version including direct QuantLib bond valuation, property tests, covariance and PCA reference cases |
+| API and optional dependency review | 4cf83fb | Python 3.12 measured 99.490% statement coverage and 98.347% branch coverage; see CI for per-module missing lines |
+
+The advanced milestones share one cumulative test suite and coverage denominator. There is no separate per-milestone coverage estimate. Version 1.5.0.dev0 identifies the development distribution. Final GitHub tagging and PyPI publication remain pending owner approval and publisher authorization.

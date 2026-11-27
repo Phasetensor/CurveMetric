@@ -8,13 +8,15 @@ from typing import TYPE_CHECKING, Any
 
 from .curve import Curve
 
-
 if TYPE_CHECKING:
     from vintagecheck import VintageIndex
 
 
 def from_vintage(
-    index: VintageIndex, pillars: Iterable[tuple[float, str, str]], decision_at: str | datetime, **curve_options: Any
+    index: VintageIndex,
+    pillars: Iterable[tuple[float, str, str]],
+    decision_at: str | datetime,
+    **curve_options: Any,
 ) -> tuple[Curve, list[dict]]:
     """Pillars are (time, series, period). Return curve and ordered release evidence."""
     times, rates, evidence = [], [], []

@@ -8,13 +8,14 @@ from numpy.typing import ArrayLike
 
 from .curve import Curve, vector
 
-
 if TYPE_CHECKING:
     from QuantLib import YieldTermStructure
 
 
 def from_quantlib(
-    term_structure: YieldTermStructure, times: ArrayLike, method: str = "log_linear_discount"
+    term_structure: YieldTermStructure,
+    times: ArrayLike,
+    method: str = "log_linear_discount",
 ) -> Curve:
     import QuantLib as ql
 
